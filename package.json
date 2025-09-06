@@ -1,0 +1,70 @@
+{
+  "name": "nuxt-executables",
+  "version": "0.0.0",
+  "description": "Nuxt Executables",
+  "repository": "https://github.com/aidanhibbard/nuxt-executables",
+  "license": "MIT",
+  "type": "module",
+  "configKey": "executables",
+  "compatibility": {
+    "nuxt": "^4.0.0 || ^3.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    }
+  },
+  "main": "./dist/module.mjs",
+  "typesVersions": {
+    "*": {
+      ".": [
+        "./dist/types.d.mts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepack": "nuxt-module-build build",
+    "dev": "npm run dev:prepare && nuxi dev playground",
+    "dev:build": "nuxi build playground",
+    "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
+    "release": "npm run lint && npm run prepack && changelogen --release && npm publish && git push --follow-tags",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:types": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit",
+    "vp:dev": "vitepress dev docs",
+    "vp:build": "vitepress build docs",
+    "vp:preview": "vitepress preview docs"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.0.3",
+    "citty": "^0.1.6",
+    "consola": "^3.2.3",
+    "bullmq": "^5.58.2",
+    "fast-glob": "^3.3.3",
+    "ioredis": "^5.7.0",
+    "pathe": "^1.1.2",
+    "esbuild": "^0.23.0"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "^2.6.3",
+    "@nuxt/eslint": "^1.9.0",
+    "@nuxt/eslint-config": "^1.9.0",
+    "@nuxt/module-builder": "^1.0.2",
+    "@nuxt/schema": "^4.0.3",
+    "@nuxt/test-utils": "^3.19.2",
+    "@types/node": "latest",
+    "changelogen": "^0.6.2",
+    "eslint": "^9.34.0",
+    "happy-dom": "^18.0.1",
+    "nuxt": "^4.0.3",
+    "typescript": "~5.9.2",
+    "vitepress": "^2.0.0-alpha.12",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.0.6"
+  }
+}
